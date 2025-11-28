@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 5 - Part iv</title>
+</head>
+<body>
+<h2>Student Object Operations</h2>
+<button onclick="showStudent()">Show Student Info</button>
+<pre id="studentInfo"></pre>
+
+<script>
+function showStudent() {
+    var student = {
+        name: "Rahul",
+        age: 20,
+        grades: 85
+    };
+
+    student.class = "B.Tech CSE 3rd Year";   // add new property
+    student.grades = 90;                     // update grade
+
+    var info = "Name: " + student.name +
+               "\nAge: " + student.age +
+               "\nGrade: " + student.grades +
+               "\nClass: " + student.class;
+    document.getElementById("studentInfo").innerText = info;
+}
+</script>
+</body>
+</html>

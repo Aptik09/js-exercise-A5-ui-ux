@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 5 - Part iii</title>
+</head>
+<body>
+<h2>Form Validation</h2>
+
+<form id="myForm" onsubmit="return validateForm();">
+    <label>Name: </label>
+    <input type="text" id="name"><br><br>
+
+    <label>Email: </label>
+    <input type="text" id="email"><br><br>
+
+    <label>Age: </label>
+    <input type="text" id="age"><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<p id="msg" style="color:red;"></p>
+
+<script>
+function validateForm() {
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var ageStr = document.getElementById("age").value.trim();
+    var msg = document.getElementById("msg");
+    msg.innerText = "";
+
+    if (name === "") {
+        msg.innerText = "Name cannot be empty.";
+        return false;
+    }
+
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // simple email check [web:84]
+    if (!emailPattern.test(email)) {
+        msg.innerText = "Please enter a valid email.";
+        return false;
+    }
+
+    var age = parseInt(ageStr, 10);
+    if (isNaN(age) || age < 18 || age > 100) {       // number between 18 and 100 [web:87]
+        msg.innerText = "Age must be a number between 18 and 100.";
+        return false;
+    }
+
+    msg.style.color = "green";
+    msg.innerText = "Form submitted successfully!";
+    return false; // prevent real submit for demo
+}
+</script>
+</body>
+</html>

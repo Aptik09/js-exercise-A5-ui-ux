@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 5 - Part i</title>
+</head>
+<body>
+<h2>Two Numbers Operations</h2>
+<button onclick="calculate()">Enter Numbers</button>
+<p id="result"></p>
+
+<script>
+function calculate() {
+    var a = parseFloat(prompt("Enter first number:"));
+    var b = parseFloat(prompt("Enter second number:"));
+
+    if (isNaN(a) || isNaN(b)) {
+        document.getElementById("result").innerText = "Please enter valid numbers.";
+        return;
+    }
+
+    var sum = a + b;
+    var diff = a - b;
+    var prod = a * b;
+    var quot = b !== 0 ? a / b : "Infinity (division by zero)";
+
+    var text = "Sum: " + sum +
+               ", Difference: " + diff +
+               ", Product: " + prod +
+               ", Quotient: " + quot;
+    document.getElementById("result").innerText = text;
+}
+</script>
+</body>
+</html>
